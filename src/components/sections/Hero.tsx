@@ -123,7 +123,7 @@ export const Hero: React.FC = () => {
                   <img
                     src={personalInfo.profilePhoto}
                     alt={personalInfo.name}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 profile-photo"
                     onError={(e) => {
                       // Graceful fallback to SVG if image not found
                       (e.target as HTMLImageElement).src = '/images/profile/profile.svg';
