@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail, Heart, Sparkles } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail, Heart, Sparkles, FileDown } from 'lucide-react';
 import { personalInfo } from '../../data/portfolioData';
 
 export const Footer: React.FC = () => {
@@ -14,20 +14,26 @@ export const Footer: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-maroon-900/50">
-          {/* Col 1: Identity */}
+          
+          {/* Col 1: Identity & Bio */}
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-maroon-800 to-plum-dark flex items-center justify-center border border-maroon-600/50 shadow-maroon-sm">
-                <span className="font-serif font-bold text-base text-warm-50">W</span>
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-maroon-800 to-plum-dark flex items-center justify-center border border-maroon-600/50 shadow-maroon-sm">
+                <span className="font-serif font-bold text-lg text-warm-50">W</span>
               </div>
-              <span className="font-serif font-bold text-xl text-warm-50">
-                {personalInfo.name}
-              </span>
+              <div>
+                <span className="font-serif font-bold text-xl text-warm-50 block">
+                  {personalInfo.name}
+                </span>
+                <span className="text-xs font-mono text-rose-soft/70">
+                  {personalInfo.university}
+                </span>
+              </div>
             </div>
-            <p className="text-sm text-rose-soft/80 max-w-md font-sans leading-relaxed">
+            <p className="text-xs sm:text-sm text-rose-soft/80 max-w-md font-sans leading-relaxed">
               Information Systems undergraduate at Sabaragamuwa University of Sri Lanka.
               Dedicated to learning, building, and verifying robust software through Quality Assurance,
-              Machine Learning, Data Science, and modern development practices.
+              Machine Learning, Data Science, and modern web engineering.
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
@@ -55,18 +61,27 @@ export const Footer: React.FC = () => {
               >
                 <Mail className="w-4 h-4" />
               </a>
+              <a
+                href={personalInfo.cvPath}
+                download="Wathmini-Ayesha-CV.pdf"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono bg-charcoal-900 border border-maroon-800/60 text-rose-soft hover:text-white hover:bg-maroon-900/60 transition-all"
+                aria-label="Download CV"
+              >
+                <FileDown className="w-3.5 h-3.5 text-rose-dusty" />
+                <span>Resume</span>
+              </a>
             </div>
           </div>
 
           {/* Col 2: Navigation */}
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-rose-soft font-semibold mb-4">
-              Explore
+              Sections
             </h4>
-            <ul className="space-y-2.5 text-sm text-warm-300/80 font-sans">
+            <ul className="space-y-2 text-xs sm:text-sm text-warm-300/80 font-sans">
+              <li><a href="#home" className="hover:text-rose-soft transition-colors">Home</a></li>
               <li><a href="#about" className="hover:text-rose-soft transition-colors">About Me</a></li>
-              <li><a href="#journey" className="hover:text-rose-soft transition-colors">Learning Journey</a></li>
-              <li><a href="#vmas" className="hover:text-rose-soft transition-colors">V-Mas Capstone</a></li>
+              <li><a href="#projects" className="hover:text-rose-soft transition-colors">Featured Projects</a></li>
               <li><a href="#qa" className="hover:text-rose-soft transition-colors">Quality Assurance</a></li>
               <li><a href="#skills" className="hover:text-rose-soft transition-colors">Technical Skills</a></li>
             </ul>
@@ -75,13 +90,13 @@ export const Footer: React.FC = () => {
           {/* Col 3: Academic & Community */}
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-rose-soft font-semibold mb-4">
-              Credentials & Affiliations
+              Credentials & Community
             </h4>
-            <ul className="space-y-2.5 text-sm text-warm-300/80 font-sans">
-              <li><a href="#certifications" className="hover:text-rose-soft transition-colors">Certifications</a></li>
-              <li><a href="#experience" className="hover:text-rose-soft transition-colors">IEEE & Volunteering</a></li>
+            <ul className="space-y-2 text-xs sm:text-sm text-warm-300/80 font-sans">
+              <li><a href="#certifications" className="hover:text-rose-soft transition-colors">Certifications & Specializations</a></li>
+              <li><a href="#community" className="hover:text-rose-soft transition-colors">Community & Leadership</a></li>
               <li><a href="#education" className="hover:text-rose-soft transition-colors">Education (SUSL)</a></li>
-              <li><a href="#contact" className="hover:text-rose-soft transition-colors">Get In Touch</a></li>
+              <li><a href="#contact" className="hover:text-rose-soft transition-colors">Contact / Inquiries</a></li>
             </ul>
           </div>
         </div>

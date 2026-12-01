@@ -1,3 +1,5 @@
+import profilePhotoImg from '../assets/profile.jpg';
+
 export const personalInfo = {
   name: "Wathmini Ayesha",
   role: "Information Systems Undergraduate",
@@ -9,8 +11,8 @@ export const personalInfo = {
   batch: "Batch 2022/2023",
   location: "Belihuloya, Sri Lanka",
   badges: ["QA", "ML", "DATA", "SOFTWARE"],
-  cvPath: "/documents/Wathmini-Ayesha-CV.pdf",
-  profilePhoto: "/images/profile/profile.jpg",
+  cvPath: `${import.meta.env.BASE_URL}documents/Wathmini-Ayesha-CV.pdf`,
+  profilePhoto: profilePhotoImg,
   socials: {
     github: "https://github.com/",
     linkedin: "https://linkedin.com/",

@@ -4,7 +4,7 @@ import { Footer } from './components/layout/Footer';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
 import { Projects } from './components/sections/Projects';
-
+import { QAShowcase } from './components/sections/QAShowcase';
 import { Skills } from './components/sections/Skills';
 import { Certifications } from './components/sections/Certifications';
 import { Community } from './components/sections/Community';
@@ -25,25 +25,25 @@ export const App: React.FC = () => {
         {/* 2. About Me */}
         <About />
 
-        {/* 3. Featured Projects */}
+        {/* 3. Featured Projects (including V-MAS Capstone Deep Dive & UI Gallery) */}
         <Projects />
 
-        {/* 4. Dedicated Quality Assurance Showcase */}
-        
+        {/* 5. Dedicated Quality Assurance Showcase & API Testing Console */}
+        <QAShowcase />
 
-        {/* 5. Categorized Skills */}
+        {/* 6. Categorized & Searchable Skills */}
         <Skills />
 
-        {/* 6. Verified Certifications */}
+        {/* 7. Verified Certifications & Interactive Credential Viewer */}
         <Certifications />
 
-        {/* 7. Community & Leadership */}
+        {/* 8. Community, Leadership & Photo Experiences */}
         <Community />
 
-        {/* 11. Education */}
+        {/* 9. University Education */}
         <Education />
 
-        {/* 12. Contact & Let's Connect */}
+        {/* 10. Contact & Let's Connect */}
         <Contact />
       </main>
 

@@ -1,14 +1,33 @@
 import React, { useState } from 'react';
-import { Camera, Sparkles, MapPin, Calendar, ArrowUpRight, Images } from 'lucide-react';
+import { MapPin, Calendar, ArrowUpRight, Images, Trophy, Users, ExternalLink, ZoomIn } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { ExperienceGallery } from '../ui/ExperienceGallery';
-import { communityActivities, type CommunityActivity, getPlaceholderSvg } from '../../data/communityData';
+import {
+  communityActivities,
+  haxtremeAchievement,
+  type CommunityActivity,
+  getPlaceholderSvg,
+  resolvePublicAsset,
+} from '../../data/communityData';
+
+const teammates = [
+  {
+    name: 'Najla Hamza',
+    linkedin: 'https://www.linkedin.com/in/najla-hamza-206aa6331/',
+  },
+  {
+    name: 'Nethsalee Samarawickrama',
+    linkedin: 'https://www.linkedin.com/in/nethsalee-samarawickrama-83b825336/',
+  },
+];
 
 export const Community: React.FC = () => {
   const [selectedActivity, setSelectedActivity] = useState<CommunityActivity | null>(null);
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number>(0);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
-  const handleOpenGallery = (activity: CommunityActivity) => {
+  const handleOpenGallery = (activity: CommunityActivity, index = 0) => {
+    setSelectedPhotoIndex(index);
     setSelectedActivity(activity);
   };
 
@@ -25,10 +44,185 @@ export const Community: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <SectionHeader
-          badge="Involvement & Impact"
-          title="Community & Leadership"
-          subtitle="A visual record of university leadership, student branch initiatives, hackathon coordination, and STEM outreach."
+          badge="Achievements, Impact & Leadership"
+          title="Achievements & Community"
+          subtitle="Competitive programming milestones, university leadership, student branch initiatives, hackathon coordination, and STEM outreach."
         />
+
+        {/* Featured Competitive Programming Achievement: HaXtreme 5.0 */}
+        <div className="mb-10 rounded-3xl bg-gradient-to-br from-charcoal-850 via-charcoal-900 to-plum-dark border-2 border-maroon-700/70 p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden group hover:border-rose-dusty/80 transition-all duration-300">
+          <div className="absolute -top-24 -right-24 w-72 h-72 bg-maroon-800/20 rounded-full blur-3xl pointer-events-none group-hover:bg-maroon-700/30 transition-all duration-500" />
+
+          <div className="relative z-10 space-y-6">
+            {/* Top Row: Badge, Title, Placement Pill */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-maroon-900/70">
+              <div className="flex items-start gap-4">
+                <div className="p-3.5 rounded-2xl bg-maroon-950/90 border border-maroon-700 shadow-inner text-rose-soft flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+                  <Trophy className="w-7 h-7 text-amber-300" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span className="px-3 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-950/70 text-amber-200 border border-amber-700/60">
+                      Competitive Programming Achievement
+                    </span>
+                    <span className="px-3 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-maroon-900/80 text-rose-soft border border-maroon-700/60">
+                      Team 3Bs
+                    </span>
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-warm-50 font-serif">
+                    HaXtreme 5.0 Grand Finals
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm font-mono text-rose-soft/80 mt-1.5">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-rose-dusty" />
+                      October 24, 2026
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-rose-dusty" />
+                      Faculty of Engineering, University of Ruhuna
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="px-4 py-2.5 rounded-2xl bg-charcoal-950/90 border border-amber-700/50 text-center shadow-sm">
+                  <span className="block text-lg sm:text-xl font-extrabold text-amber-300 font-serif leading-tight">
+                    Top 40
+                  </span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-rose-soft/75">
+                    Out of 170+ Teams
+                  </span>
+                </div>
+                <div className="px-4 py-2.5 rounded-2xl bg-charcoal-950/90 border border-maroon-800/80 text-center shadow-sm">
+                  <span className="block text-lg sm:text-xl font-extrabold text-rose-soft font-serif leading-tight">
+                    4 Hours
+                  </span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-rose-soft/75">
+                    HackerRank Qualifier
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Description & Takeaways */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-7 space-y-3">
+                <p className="text-sm sm:text-base text-warm-200/95 font-sans leading-relaxed">
+                  Secured a place among the <strong className="text-warm-50 font-semibold">Top 40 teams out of 170+ participating teams</strong> in HaXtreme 5.0, beginning with a challenging four-hour online coding competition on HackerRank and earning the opportunity to compete in the <strong className="text-warm-50 font-semibold">Grand Finals</strong> at the University of Ruhuna.
+                </p>
+                <p className="text-xs sm:text-sm text-rose-soft/85 font-sans leading-relaxed">
+                  Beyond the milestone, the competition strengthened algorithmic problem-solving, analytical thinking under time pressure, and collaborative engineering as a team.
+                </p>
+              </div>
+
+              {/* Teammates Box */}
+              <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-charcoal-950/75 border border-maroon-900/80 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-rose-dusty font-semibold">
+                  <Users className="w-4 h-4" />
+                  <span>Team 3Bs Collaborators</span>
+                </div>
+                <div className="flex flex-wrap gap-2.5">
+                  {teammates.map((member) => (
+                    <a
+                      key={member.name}
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-charcoal-900 hover:bg-maroon-900/60 text-warm-100 hover:text-white border border-maroon-800/70 hover:border-rose-dusty/70 transition-all"
+                    >
+                      <span>{member.name}</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-rose-dusty" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 3-Photo Event Gallery Strip */}
+            <div className="space-y-3 pt-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono uppercase tracking-wider text-rose-soft/75 flex items-center gap-2 font-semibold">
+                  <Images className="w-4 h-4 text-rose-dusty" />
+                  <span>Grand Finals Moments (3 Photos)</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleOpenGallery(haxtremeAchievement, 0)}
+                  className="text-xs font-mono text-rose-dusty hover:text-white inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>Open Gallery</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {haxtremeAchievement.images.map((photo, idx) => {
+                  const errorKey = `${haxtremeAchievement.id}-${idx}`;
+                  const hasPhotoError = !!imgErrors[errorKey];
+                  const photoSrc = hasPhotoError
+                    ? getPlaceholderSvg(
+                        haxtremeAchievement.shortTitle,
+                        'Team 3Bs • Grand Finals',
+                        idx + 1,
+                        haxtremeAchievement.images.length
+                      )
+                    : resolvePublicAsset(photo.url);
+
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => handleOpenGallery(haxtremeAchievement, idx)}
+                      className="group/photo relative aspect-[16/10] rounded-2xl overflow-hidden bg-charcoal-950 border border-maroon-800/70 hover:border-rose-dusty/80 shadow-md transition-all text-left"
+                    >
+                      <img
+                        src={photoSrc}
+                        alt={photo.caption || `HaXtreme 5.0 Photo ${idx + 1}`}
+                        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover/photo:scale-105"
+                        onError={() => {
+                          setImgErrors((prev) => ({ ...prev, [errorKey]: true }));
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-transparent to-transparent opacity-80 group-hover/photo:opacity-95 transition-opacity" />
+                      <div className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-charcoal-950/80 border border-maroon-800/70 text-rose-soft opacity-0 group-hover/photo:opacity-100 transition-opacity">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="absolute inset-x-0 bottom-0 p-3 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono text-warm-100 truncate">
+                          Photo {idx + 1} of 3
+                        </span>
+                        <span className="text-[10px] font-mono text-rose-dusty flex-shrink-0">
+                          Enlarge
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Tags Footer */}
+            <div className="pt-4 border-t border-maroon-900/60 flex flex-wrap items-center gap-2">
+              {[
+                'HaXtreme 5.0',
+                'Competitive Programming',
+                'Problem Solving',
+                'Team 3Bs',
+                'Teamwork',
+                'IEEE',
+                'University of Ruhuna',
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3 py-1 rounded-xl text-xs font-mono bg-charcoal-950/90 text-rose-soft/85 border border-maroon-900/80"
+                >
+                  #{tag.replace(/\s+/g, '')}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
 
         {/* Visual Responsive Photo Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
@@ -36,7 +230,7 @@ export const Community: React.FC = () => {
             const hasError = !!imgErrors[activity.id];
             const imgSrc = hasError
               ? getPlaceholderSvg(activity.shortTitle, activity.role, 1, activity.images.length)
-              : activity.coverImage;
+              : resolvePublicAsset(activity.coverImage);
 
             return (
               <div
@@ -144,6 +338,7 @@ export const Community: React.FC = () => {
       {/* Lightbox / Gallery Modal */}
       <ExperienceGallery
         activity={selectedActivity}
+        initialIndex={selectedPhotoIndex}
         isOpen={!!selectedActivity}
         onClose={handleCloseGallery}
       />

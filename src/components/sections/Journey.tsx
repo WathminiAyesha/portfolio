@@ -1,18 +1,21 @@
 import React from 'react';
-import { Calendar, CheckCircle2, Sparkles, Milestone, ArrowUpRight } from 'lucide-react';
+import { Calendar, CheckCircle2, Sparkles, Milestone, ArrowUpRight, GraduationCap } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { journeyMilestones } from '../../data/journeyData';
 
 export const Journey: React.FC = () => {
   return (
-    <section id="journey" className="py-24 relative bg-charcoal-950">
-      {/* Background line aura */}
+    <section id="journey" className="py-24 relative bg-charcoal-950 border-t border-maroon-900/40">
+      
+      {/* Background radial glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] bg-maroon-900/10 rounded-full blur-[140px] pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <SectionHeader
           badge="Progression & Growth"
-          title="My Journey"
-          subtitle="A realistic timeline of my academic milestones, hands-on tool adoption, capstone execution, and ongoing skill refinement."
+          title="Learning Journey"
+          subtitle="A realistic timeline of my academic development, hands-on tool adoption, university capstone project, and ongoing quality engineering focus."
         />
 
         <div className="relative max-w-4xl mx-auto">
@@ -92,7 +95,7 @@ export const Journey: React.FC = () => {
             <div className="inline-flex flex-col sm:flex-row items-center gap-3 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-maroon-950 via-charcoal-850 to-maroon-950 border border-maroon-700/60 shadow-maroon-sm">
               <Sparkles className="w-5 h-5 text-rose-dusty animate-pulse" />
               <div className="text-xs sm:text-sm font-mono text-warm-100">
-                Current Learning Horizon: <span className="text-rose-soft font-bold">QA • Machine Learning • Data Science</span>
+                Current Technical Focus: <span className="text-rose-soft font-bold">Quality Assurance • Machine Learning • Data Systems</span>
               </div>
             </div>
           </div>

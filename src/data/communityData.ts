@@ -19,6 +19,32 @@ export interface CommunityActivity {
   aspectRatio: string;
 }
 
+export const resolvePublicAsset = (path: string): string => {
+  if (!path.startsWith('/')) return path;
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.endsWith('/') ? base : `${base}/`}${path.slice(1)}`;
+};
+
+export const haxtremeAchievement: CommunityActivity = {
+  id: "haxtreme-5",
+  title: "HaXtreme 5.0 Grand Finals – Team 3Bs",
+  shortTitle: "HAXTREME 5.0",
+  role: "Grand Finalist • Top 40 / 170+ Teams",
+  organization: "Faculty of Engineering, University of Ruhuna",
+  date: "24 October 2026",
+  location: "University of Ruhuna",
+  focus: "4-Hour HackerRank Qualifier",
+  description: "Secured Top 40 out of 170+ teams in HaXtreme 5.0 with Team 3Bs, advancing from a 4-hour HackerRank online round to the Grand Finals.",
+  coverImage: "/images/experiences/haxtreme-5/1.jpg",
+  images: [
+    { url: "/images/experiences/haxtreme-5/1.jpg", caption: "HaXtreme 5.0 Grand Finals — Team 3Bs at University of Ruhuna" },
+    { url: "/images/experiences/haxtreme-5/2.jpg", caption: "Competitive Programming & Problem Solving Under Pressure" },
+    { url: "/images/experiences/haxtreme-5/3.jpg", caption: "Top 40 Finalists — Team 3Bs Celebration & Memories" }
+  ],
+  gridSpan: "lg:col-span-12",
+  aspectRatio: "aspect-[16/9]"
+};
+
 export const communityActivities: CommunityActivity[] = [
   {
     id: "pixel-pioneers",

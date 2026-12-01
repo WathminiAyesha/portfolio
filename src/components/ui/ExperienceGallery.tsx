@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, Camera, Sparkles } from 'lucide-react';
-import { type CommunityActivity, getPlaceholderSvg } from '../../data/communityData';
+import { type CommunityActivity, getPlaceholderSvg, resolvePublicAsset } from '../../data/communityData';
 
 interface ExperienceGalleryProps {
   activity: CommunityActivity | null;
@@ -64,7 +64,7 @@ export const ExperienceGallery: React.FC<ExperienceGalleryProps> = ({
 
   const photoSrc = hasError
     ? getPlaceholderSvg(activity.shortTitle, activity.role, currentIndex + 1, totalPhotos)
-    : currentPhoto.url;
+    : resolvePublicAsset(currentPhoto.url);
 
   return (
     <div
@@ -168,7 +168,7 @@ export const ExperienceGallery: React.FC<ExperienceGalleryProps> = ({
                 const thumbError = !!imgErrorMap[idx];
                 const thumbSrc = thumbError
                   ? getPlaceholderSvg(activity.shortTitle, activity.role, idx + 1, totalPhotos)
-                  : photo.url;
+                  : resolvePublicAsset(photo.url);
 
                 return (
                   <button

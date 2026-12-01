@@ -83,7 +83,22 @@
 
   .maroon-border-glow {
     box-shadow: 0 0 25px -4px rgba(182, 46, 81, 0.35);
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
 }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Profile photo styling */
